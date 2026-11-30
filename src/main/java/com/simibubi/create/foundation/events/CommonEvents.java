@@ -328,7 +328,8 @@ public class CommonEvents {
 		UseEntityCallback.EVENT.register(ScheduleItemEntityInteraction::interactWithConductor);
 		PlayerTickEvent.Post.EVENT.register(HauntedBellPulser::hauntedBellCreatesPulse);
 		EntityMountEvent.EVENT.register(event -> {
-			if (event.isMounting() && CouplingHandler.preventEntitiesFromMoutingOccupiedCart(
+			// returns true when mounting is allowed
+			if (event.isMounting() && !CouplingHandler.preventEntitiesFromMoutingOccupiedCart(
 				event.getEntityBeingMounted(), event.getEntityMounting()))
 				event.setCanceled(true);
 		});
