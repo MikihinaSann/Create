@@ -24,9 +24,9 @@ public class CardboardArmorHandler {
 
 	public static void playerHitboxChangesWhenHidingAsBox(EntityEvent.Size event) {
 		Entity entity = event.getEntity();
-		if (!entity.isAlive())
-			return;
-		if (!testForStealth(entity))
+		// Fired from the Entity constructor too: isAlive() reads health, which subclasses may derive from
+		// not-yet-created attributes. A new entity never crouches, so the stealth test rejects it first.
+		if (!testForStealth(entity) || !entity.isAlive())
 			return;
 
 		float scale;
